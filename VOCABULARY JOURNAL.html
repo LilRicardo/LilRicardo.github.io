@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Journal - Enhanced Edition</title>
+    <style>
+        /* FONTS */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap');
+
+        /* CSS VARIABLES FOR THEMING */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #60a5fa;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-primary: #60a5fa;
+            --accent-secondary: #3b82f6;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .student-info p {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+        }
+
+        .student-info strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* CONTROLS */
+        .controls {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .filter-select {
+            padding: 12px 40px 12px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .theme-toggle {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* CARDS GRID */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* CARD DESIGN */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .word-section {
+            flex: 1;
+        }
+
+        .word {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .pos {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .icon-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .definition {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85em;
+            padding: 12px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            gap: 5px;
+        }
+
+        .meta-item strong {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .meta-item span {
+            color: var(--text-secondary);
+        }
+
+        .sentences {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sentences li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            border-left: 2px solid var(--border-color);
+            margin-bottom: 8px;
+        }
+
+        .sentences li::before {
+            content: '→';
+            position: absolute;
+            left: 5px;
+            color: var(--accent-primary);
+        }
+
+        /* NO RESULTS */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-results.hidden {
+            display: none;
+        }
+
+        .no-results-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .student-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .controls,
+            .stats,
+            .theme-toggle,
+            footer {
+                display: none;
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin-bottom: 20px;
+            }
+
+            .cards-grid {
+                display: block;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Vocabulary Journal</h1>
+            <div class="student-info">
+                <p><strong>Student:</strong> DEL ANGEL ANTONIO JOSÉ RICARDO</p>
+                <p><strong>Date:</strong> 20/01/2026</p>
+                <p><strong>Total Words:</strong> <span id="totalWords">60</span></p>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="controls-grid">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search for words, definitions, or examples...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <select class="filter-select" id="posFilter">
+                    <option value="all">All Parts of Speech</option>
+                    <option value="Noun">Nouns</option>
+                    <option value="Verb">Verbs</option>
+                    <option value="Adj">Adjectives</option>
+                </select>
+                <button class="theme-toggle" id="themeToggle">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Dark</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="visibleCount">60</div>
+                <div class="stat-label">Visible Words</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Nouns</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Verbs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Adjectives</div>
+            </div>
+        </div>
+
+        <div class="cards-grid" id="cardsContainer">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+
+        <div class="no-results hidden" id="noResults">
+            <div class="no-results-icon">🔍</div>
+            <h2>No words found</h2>
+            <p>Try adjusting your search or filter criteria</p>
+        </div>
+
+        <footer>
+            <p>💡 Tip: Click on any card to highlight it | Use the search bar to find specific words</p>
+            <p style="margin-top: 10px;">Created with ❤️ for enhanced vocabulary learning</p>
+        </footer>
+    </div>
+
+    <script>
+        // Vocabulary data
+        const vocabulary = [
+            {
+                word: "Resilience",
+                pos: "Noun",
+                definition: "Being able to be strong again after a bad problem.",
+                synonyms: "Strength",
+                antonyms: "Weakness",
+                sentences: [
+                    "She showed resilience after losing the game.",
+                    "Resilience helps you keep trying.",
+                    "The people showed resilience after the storm."
+                ],
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVllz4f72_CdQJ9ardfnN3K6zZzN8DrOOb7g&s"
+            },
+            {
+                word: "Pragmatic",
+                pos: "Adj",
+                definition: "Thinking about real results, not just ideas.",
+                synonyms: "Practical",
+                antonyms: "Impractical",
+                sentences: [
+                    "We need a pragmatic plan to fix the car.",
+                    "He is pragmatic; he does what works.",
+                    "Her pragmatic choice saved money."
+                ],
+                image: "https://www.bachelorprint.com/wp-content/uploads/2023/11/Pragmatic-01.jpg"
+            },
+            {
+                word: "Mitigate",
+                pos: "Verb",
+                definition: "To make a problem smaller or less painful.",
+                synonyms: "Reduce, Help",
+                antonyms: "Make worse",
+                sentences: [
+                    "Trees can mitigate the heat.",
+                    "Medicine helps mitigate the pain.",
+                    "We tried to mitigate the bad news."
+                ],
+                image: "https://i.ytimg.com/vi/xPOvuuFMmYE/maxresdefault.jpg"
+            },
+            {
+                word: "Benevolent",
+                pos: "Adj",
+                definition: "Kind and wanting to help others.",
+                synonyms: "Kind, Good",
+                antonyms: "Mean",
+                sentences: [
+                    "The benevolent man gave food to the poor.",
+                    "She has a benevolent heart.",
+                    "A benevolent king helps his people."
+                ],
+                image: "https://i.ytimg.com/vi/mfq_vGz-P5M/maxresdefault.jpg"
+            },
+            {
+                word: "Substantiate",
+                pos: "Verb",
+                definition: "To prove something is true using facts.",
+                synonyms: "Prove",
+                antonyms: "Disprove",
+                sentences: [
+                    "Can you substantiate your story with a photo?",
+                    "We need facts to substantiate the claim.",
+                    "The data will substantiate what I said."
+                ],
+                image: "https://i.ytimg.com/vi/HZbYMjctnWI/maxresdefault.jpg"
+            },
+            {
+                word: "Ethereal",
+                pos: "Adj",
+                definition: "Very light and beautiful, like a spirit or angel.",
+                synonyms: "Heavenly",
+                antonyms: "Heavy",
+                sentences: [
+                    "She has an ethereal voice.",
+                    "The fog looked ethereal in the morning.",
+                    "The dress was soft and ethereal."
+                ],
+                image: "https://i.ytimg.com/vi/WQ4Kr8PhVKc/maxresdefault.jpg"
+            },
+            {
+                word: "Conundrum",
+                pos: "Noun",
+                definition: "A very difficult problem or puzzle.",
+                synonyms: "Puzzle",
+                antonyms: "Easy answer",
+                sentences: [
+                    "How to pay for the trip is a conundrum.",
+                    "This math problem is a conundrum.",
+                    "I don't know the answer to this conundrum."
+                ],
+                image: "https://i.ytimg.com/vi/08cLO2TdFWI/maxresdefault.jpg"
+            },
+            {
+                word: "Ubiquitous",
+                pos: "Adj",
+                definition: "Found everywhere.",
+                synonyms: "Common",
+                antonyms: "Rare",
+                sentences: [
+                    "Phones are ubiquitous today.",
+                    "Coffee shops are ubiquitous in this city.",
+                    "The internet is ubiquitous."
+                ],
+                image: "https://merriam-webster.com/assets/mw/word-of-the-day/social/649bf7f236897b0807bc62a9944f32d0.jpg"
+            },
+            {
+                word: "Diligent",
+                pos: "Adj",
+                definition: "Working hard and carefully.",
+                synonyms: "Hardworking",
+                antonyms: "Lazy",
+                sentences: [
+                    "The diligent student gets A's.",
+                    "He was diligent with his cleaning.",
+                    "You must be diligent to succeed."
+                ],
+                image: "https://merriam-webster.com/assets/mw/word-of-the-day/social/1aaac52990a015c5ed42170e6ab9dfa8.jpg"
+            },
+            {
+                word: "Scrutinize",
+                pos: "Verb",
+                definition: "To look at something very closely.",
+                synonyms: "Inspect",
+                antonyms: "Ignore",
+                sentences: [
+                    "Please scrutinize the paper for mistakes.",
+                    "She scrutinized his face.",
+                    "The boss will scrutinize our work."
+                ],
+                image: "https://merriam-webster.com/assets/mw/word-of-the-day/social/6f951563d32b7517d1124e4c4b45ad1e.jpg"
+            },
+            {
+                word: "Adversity",
+                pos: "Noun",
+                definition: "A very difficult situation or bad luck.",
+                synonyms: "Hardship",
+                antonyms: "Good luck",
+                sentences: [
+                    "He faced adversity but did not give up.",
+                    "Friends help you during adversity.",
+                    "She learned from her adversity."
+                ],
+                image: "https://i.ytimg.com/vi/HF6mOohjeEU/maxresdefault.jpg"
+            },
+            {
+                word: "Aesthetic",
+                pos: "Adj",
+                definition: "About beauty or how things look.",
+                synonyms: "Style, Look",
+                antonyms: "Ugly",
+                sentences: [
+                    "I like the aesthetic of this room.",
+                    "The car has a modern aesthetic.",
+                    "We painted it for aesthetic reasons."
+                ],
+                image: "https://i.etsystatic.com/12764879/r/il/ffb70a/5310541269/il_fullxfull.5310541269_mjsf.jpg"
+            },
+            {
+                word: "Amicable",
+                pos: "Adj",
+                definition: "Friendly, without fighting.",
+                synonyms: "Friendly",
+                antonyms: "Hostile",
+                sentences: [
+                    "They had an amicable breakup.",
+                    "The meeting was amicable.",
+                    "We found an amicable solution."
+                ],
+                image: "https://i.ytimg.com/vi/4dIdmUm-Fy0/maxresdefault.jpg"
+            },
+            {
+                word: "Anachronistic",
+                pos: "Adj",
+                definition: "In the wrong time period (usually too old).",
+                synonyms: "Outdated",
+                antonyms: "Modern",
+                sentences: [
+                    "Using a sword today is anachronistic.",
+                    "His ideas are old and anachronistic.",
+                    "The old phone looks anachronistic."
+                ],
+                image: "https://i.ytimg.com/vi/N5stbCNk_jw/maxresdefault.jpg"
+            },
+            {
+                word: "Arid",
+                pos: "Adj",
+                definition: "Very dry; no rain.",
+                synonyms: "Dry",
+                antonyms: "Wet",
+                sentences: [
+                    "The desert is arid.",
+                    "Plants die in arid land.",
+                    "The air is hot and arid."
+                ],
+                image: "https://i.ytimg.com/vi/P68TwBdQGJk/maxresdefault.jpg"
+            },
+            {
+                word: "Asylum",
+                pos: "Noun",
+                definition: "Safety and protection (often from a government).",
+                synonyms: "Shelter, Safety",
+                antonyms: "Danger",
+                sentences: [
+                    "They asked for asylum in the new country.",
+                    "He needed asylum from the war.",
+                    "The church was a place of asylum."
+                ],
+                image: "https://i.ytimg.com/vi/SYiXOdFjtS0/maxresdefault.jpg"
+            },
+            {
+                word: "Bias",
+                pos: "Noun",
+                definition: "Supporting one side unfairly.",
+                synonyms: "Prejudice",
+                antonyms: "Fairness",
+                sentences: [
+                    "The referee showed bias for his team.",
+                    "We need facts, not bias.",
+                    "The news had a political bias."
+                ],
+                image: "https://i.ytimg.com/vi/FxKdTpE6CLE/maxresdefault.jpg"
+            },
+            {
+                word: "Boisterous",
+                pos: "Adj",
+                definition: "Noisy, energetic, and happy.",
+                synonyms: "Loud, Wild",
+                antonyms: "Quiet",
+                sentences: [
+                    "The boisterous kids played outside.",
+                    "It was a boisterous party.",
+                    "He has a boisterous laugh."
+                ],
+                image: "https://i.ytimg.com/vi/Juc52CUcYJo/maxresdefault.jpg"
+            },
+            {
+                word: "Brazen",
+                pos: "Adj",
+                definition: "Bold and not ashamed of doing something bad.",
+                synonyms: "Shameless",
+                antonyms: "Shy",
+                sentences: [
+                    "He told a brazen lie.",
+                    "It was a brazen theft in daylight.",
+                    "She was brazen and did not say sorry."
+                ],
+                image: "https://i.ytimg.com/vi/2r4Ob2YOKC4/maxresdefault.jpg"
+            },
+            {
+                word: "Brusque",
+                pos: "Adj",
+                definition: "Speaking in a short, rude way.",
+                synonyms: "Rude, Short",
+                antonyms: "Polite",
+                sentences: [
+                    "His answer was brusque.",
+                    "She was brusque because she was busy.",
+                    "I did not like his brusque tone."
+                ],
+                image: "https://i.ytimg.com/vi/6Yuzl9oxpCI/maxresdefault.jpg"
+            },
+            {
+                word: "Camaraderie",
+                pos: "Noun",
+                definition: "Good friendship in a group.",
+                synonyms: "Friendship",
+                antonyms: "Loneliness",
+                sentences: [
+                    "The team has great camaraderie.",
+                    "I like the camaraderie at my job.",
+                    "Sports build camaraderie."
+                ],
+                image: "https://i.ytimg.com/vi/fXBVF6lEzhc/maxresdefault.jpg"
+            },
+            {
+                word: "Canny",
+                pos: "Adj",
+                definition: "Smart and careful (especially with money).",
+                synonyms: "Clever, Smart",
+                antonyms: "Foolish",
+                sentences: [
+                    "She is a canny shopper.",
+                    "He made a canny business deal.",
+                    "A canny person saves money."
+                ],
+                image: "https://i.ytimg.com/vi/5yP8Cmbc22M/maxresdefault.jpg"
+            },
+            {
+                word: "Capacious",
+                pos: "Adj",
+                definition: "Having a lot of space inside.",
+                synonyms: "Big, Roomy",
+                antonyms: "Small",
+                sentences: [
+                    "The car is capacious.",
+                    "She has a capacious bag.",
+                    "The room was capacious and comfortable."
+                ],
+                image: "https://i.ytimg.com/vi/WSXOc2iEwW0/maxresdefault.jpg"
+            },
+            {
+                word: "Clairvoyant",
+                pos: "Adj",
+                definition: "Able to see the future.",
+                synonyms: "Psychic",
+                antonyms: "Normal",
+                sentences: [
+                    "She thinks she is clairvoyant.",
+                    "He made a clairvoyant guess.",
+                    "I am not clairvoyant; I don't know the future."
+                ],
+                image: "https://i.ytimg.com/vi/GnCpnVZld8M/maxresdefault.jpg"
+            },
+            {
+                word: "Collaborate",
+                pos: "Verb",
+                definition: "To work together on a project.",
+                synonyms: "Work together",
+                antonyms: "Work alone",
+                sentences: [
+                    "We will collaborate on the project.",
+                    "Artists often collaborate.",
+                    "It is good to collaborate with friends."
+                ],
+                image: "https://merriam-webster.com/assets/mw/word-of-the-day/social/bd2fc1acd9602f1751ece91ea8758d8b.jpg"
+            },
+            {
+                word: "Compassion",
+                pos: "Noun",
+                definition: "Feeling sad for others and wanting to help.",
+                synonyms: "Kindness",
+                antonyms: "Cruelty",
+                sentences: [
+                    "He showed compassion for the dog.",
+                    "Doctors need compassion.",
+                    "Treat people with compassion."
+                ],
+                image: "https://i.ytimg.com/vi/idw1uIeSbzI/hq720.jpg"
+            },
+            {
+                word: "Compromise",
+                pos: "Noun",
+                definition: "An agreement where everyone gives up a little.",
+                synonyms: "Agreement",
+                antonyms: "Fight",
+                sentences: [
+                    "We made a compromise to share the pizza.",
+                    "Compromise is important in marriage.",
+                    "They argued and found no compromise."
+                ],
+                image: "https://i.ytimg.com/vi/pkYgjPyG-78/maxresdefault.jpg"
+            },
+            {
+                word: "Condescending",
+                pos: "Adj",
+                definition: "Acting like you are better/smarter than others.",
+                synonyms: "Arrogant",
+                antonyms: "Humble",
+                sentences: [
+                    "Don't be condescending to me.",
+                    "He spoke in a condescending way.",
+                    "She is nice, not condescending."
+                ],
+                image: "https://i.ytimg.com/vi/ckN9p3TLtWs/maxresdefault.jpg"
+            },
+            {
+                word: "Conditional",
+                pos: "Adj",
+                definition: "Happening only IF something else happens.",
+                synonyms: "Dependent",
+                antonyms: "Certain",
+                sentences: [
+                    "The picnic is conditional on good weather.",
+                    "He got a conditional job offer.",
+                    "My help is conditional; you must help me too."
+                ],
+                image: "https://image.slidesharecdn.com/conditionalsentences-grammar-110418180148-phpapp01/75/Conditional-sentences-grammar-2-2048.jpg"
+            },
+            {
+                word: "Conformist",
+                pos: "Noun",
+                definition: "Someone who follows rules and does what others do.",
+                synonyms: "Follower",
+                antonyms: "Rebel",
+                sentences: [
+                    "He is a conformist and wears normal clothes.",
+                    "She is not a conformist; she is unique.",
+                    "Schools often like conformists."
+                ],
+                image: "https://i.ytimg.com/vi/5f3G5eka6lY/maxresdefault.jpg"
+            },
+            {
+                word: "Convergence",
+                pos: "Noun",
+                definition: "Coming together at one point.",
+                synonyms: "Meeting, Joining",
+                antonyms: "Splitting",
+                sentences: [
+                    "We saw the convergence of the two rivers.",
+                    "There was a convergence of ideas.",
+                    "The convergence of phones and cameras is useful."
+                ],
+                image: "https://i.ytimg.com/vi/jHGECDCxReE/maxresdefault.jpg"
+            },
+            {
+                word: "Deleterious",
+                pos: "Adj",
+                definition: "Causing harm or damage.",
+                synonyms: "Harmful, Bad",
+                antonyms: "Helpful",
+                sentences: [
+                    "Smoking has deleterious effects.",
+                    "Pollution is deleterious to nature.",
+                    "Sugar is deleterious to teeth."
+                ],
+                image: "https://i.ytimg.com/vi/5YmL1h_tcB4/maxresdefault.jpg"
+            },
+            {
+                word: "Demagogue",
+                pos: "Noun",
+                definition: "A leader who uses emotions/lies to get power.",
+                synonyms: "Agitator",
+                antonyms: "Peacemaker",
+                sentences: [
+                    "The politician is a demagogue.",
+                    "A demagogue does not use logic.",
+                    "Be careful of a demagogue's speech."
+                ],
+                image: "https://i.ytimg.com/vi/2UBZA9EKoy0/maxresdefault.jpg"
+            },
+            {
+                word: "Digression",
+                pos: "Noun",
+                definition: "Going off-topic when speaking.",
+                synonyms: "Detour",
+                antonyms: "Focus",
+                sentences: [
+                    "He made a digression about his cat.",
+                    "Sorry for the digression, let's work.",
+                    "The story had many digressions."
+                ],
+                image: "https://i.ytimg.com/vi/i--m-lMF8jc/maxresdefault.jpg"
+            },
+            {
+                word: "Disdain",
+                pos: "Noun",
+                definition: "A feeling that something is not good enough.",
+                synonyms: "Scorn, Disrespect",
+                antonyms: "Respect",
+                sentences: [
+                    "She looked at the food with disdain.",
+                    "He showed disdain for the rules.",
+                    "Do not treat people with disdain."
+                ],
+                image: "https://i.ytimg.com/vi/MjfDfW0Vzf8/maxresdefault.jpg"
+            },
+            {
+                word: "Divergent",
+                pos: "Adj",
+                definition: "Going in different directions; different.",
+                synonyms: "Different",
+                antonyms: "Similar",
+                sentences: [
+                    "They have divergent opinions.",
+                    "The roads are divergent.",
+                    "Divergent thinking creates new ideas."
+                ],
+                image: "https://i.ytimg.com/vi/s5VgxBp_GcY/maxresdefault.jpg"
+            },
+            {
+                word: "Emulate",
+                pos: "Verb",
+                definition: "To try to be like someone you admire.",
+                synonyms: "Copy",
+                antonyms: "Ignore",
+                sentences: [
+                    "I want to emulate my hero.",
+                    "Students emulate their teachers.",
+                    "This computer can emulate an old game."
+                ],
+                image: "https://i.ytimg.com/vi/BLM-Y60JN9s/maxresdefault.jpg"
+            },
+            {
+                word: "Enervating",
+                pos: "Adj",
+                definition: "Making you feel tired and weak.",
+                synonyms: "Tiring",
+                antonyms: "Energizing",
+                sentences: [
+                    "The heat was enervating.",
+                    "It was an enervating day.",
+                    "The long speech was enervating."
+                ],
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbWd5AvMlIoUUdofLydcLp6X7pu29Vym5wag&s"
+            },
+            {
+                word: "Ephemeral",
+                pos: "Adj",
+                definition: "Lasting for a very short time.",
+                synonyms: "Short, Brief",
+                antonyms: "Forever",
+                sentences: [
+                    "Flowers are ephemeral.",
+                    "Fame is often ephemeral.",
+                    "The insect's life is ephemeral."
+                ],
+                image: "https://i.ytimg.com/vi/B4qmBy0RpdM/maxresdefault.jpg"
+            },
+            {
+                word: "Evanescent",
+                pos: "Adj",
+                definition: "Disappearing quickly like smoke.",
+                synonyms: "Vanishing",
+                antonyms: "Permanent",
+                sentences: [
+                    "The rainbow was evanescent.",
+                    "Her smile was evanescent.",
+                    "It was an evanescent memory."
+                ],
+                image: "https://i.ytimg.com/vi/qBjQYocTbmU/maxresdefault.jpg"
+            },
+            {
+                word: "Exemplary",
+                pos: "Adj",
+                definition: "So good that it is a perfect example.",
+                synonyms: "Perfect",
+                antonyms: "Bad",
+                sentences: [
+                    "He is an exemplary student.",
+                    "Her work was exemplary.",
+                    "They showed exemplary behavior."
+                ],
+                image: "https://i.ytimg.com/vi/lURqlVS7vpg/maxresdefault.jpg"
+            },
+            {
+                word: "Extenuating",
+                pos: "Adj",
+                definition: "A reason that makes a mistake seem less bad.",
+                synonyms: "Excusing",
+                antonyms: "Making worse",
+                sentences: [
+                    "He was late, but there were extenuating reasons (traffic).",
+                    "The teacher accepted his extenuating excuse.",
+                    "It is not his fault; there are extenuating facts."
+                ],
+                image: "https://pbs.twimg.com/media/Dx_SISCX0AAMWBR.jpg"
+            },
+            {
+                word: "Fortuitous",
+                pos: "Adj",
+                definition: "Happening by good luck.",
+                synonyms: "Lucky",
+                antonyms: "Unlucky",
+                sentences: [
+                    "Finding $20 on the street was fortuitous.",
+                    "It was fortuitous that we met today.",
+                    "We had a fortuitous win in the game."
+                ],
+                image: "https://i.ytimg.com/vi/aiJe0YgXX_M/maxresdefault.jpg"
+            },
+            {
+                word: "Frugal",
+                pos: "Adj",
+                definition: "Careful with money; not buying expensive things.",
+                synonyms: "Careful saver",
+                antonyms: "Wasteful",
+                sentences: [
+                    "He is frugal and saves his money.",
+                    "We ate a frugal dinner (just soup).",
+                    "Being frugal helps you buy a house later."
+                ],
+                image: "https://i.ytimg.com/vi/2NNZHQ5R9U4/maxresdefault.jpg"
+            },
+            {
+                word: "Haughty",
+                pos: "Adj",
+                definition: "Thinking you are better than other people.",
+                synonyms: "Arrogant, Proud",
+                antonyms: "Friendly",
+                sentences: [
+                    "She gave him a haughty look.",
+                    "The haughty man did not say 'hello'.",
+                    "Nobody likes a haughty person."
+                ],
+                image: "https://i.ytimg.com/vi/MuAOwplX_qg/maxresdefault.jpg"
+            },
+            {
+                word: "Hypothesis",
+                pos: "Noun",
+                definition: "An idea or guess that you test.",
+                synonyms: "Theory, Guess",
+                antonyms: "Fact",
+                sentences: [
+                    "My hypothesis is that plants need sun.",
+                    "We will test the hypothesis in class.",
+                    "It is just a hypothesis, not a fact yet."
+                ],
+                image: "https://i.ytimg.com/vi/_CW4lDEDASI/maxresdefault.jpg"
+            },
+            {
+                word: "Impetuous",
+                pos: "Adj",
+                definition: "Doing things fast without thinking first.",
+                synonyms: "Impulsive",
+                antonyms: "Careful",
+                sentences: [
+                    "He made an impetuous decision to buy the car.",
+                    "Don't be impetuous; think first!",
+                    "Her impetuous words made him sad."
+                ],
+                image: "https://i.ytimg.com/vi/ynHewfGYQT0/maxresdefault.jpg"
+            },
+            {
+                word: "Impute",
+                pos: "Verb",
+                definition: "To say someone did something bad (to blame).",
+                synonyms: "Blame",
+                antonyms: "Defend",
+                sentences: [
+                    "Do not impute bad things to me.",
+                    "They impute the mistake to the computer.",
+                    "You cannot impute the crime to him without proof."
+                ],
+                image: "https://i.ytimg.com/vi/2cRRng_-sB8/maxresdefault.jpg"
+            },
+            {
+                word: "Incompatible",
+                pos: "Adj",
+                definition: "Two things that cannot work together.",
+                synonyms: "Mismatched",
+                antonyms: "Matching",
+                sentences: [
+                    "Fire and water are incompatible.",
+                    "My phone is incompatible with this charger.",
+                    "They broke up because they were incompatible."
+                ],
+                image: "https://i.ytimg.com/vi/75oZBSdTGJk/maxresdefault.jpg"
+            },
+            {
+                word: "Inconsequential",
+                pos: "Adj",
+                definition: "Not important; having no big result.",
+                synonyms: "Unimportant",
+                antonyms: "Important",
+                sentences: [
+                    "The mistake was small and inconsequential.",
+                    "Stop worrying about inconsequential things.",
+                    "His opinion is inconsequential to the decision."
+                ],
+                image: "https://i.ytimg.com/vi/mIog0_GKw5k/maxresdefault.jpg"
+            },
+            {
+                word: "Inevitable",
+                pos: "Adj",
+                definition: "Something that will definitely happen.",
+                synonyms: "Certain",
+                antonyms: "Avoidable",
+                sentences: [
+                    "Getting older is inevitable.",
+                    "The rain was inevitable today.",
+                    "Change is inevitable in life."
+                ],
+                image: "https://i.ytimg.com/vi/1n_gC0970dk/maxresdefault.jpg"
+            },
+            {
+                word: "Intrepid",
+                pos: "Adj",
+                definition: "Very brave; having no fear.",
+                synonyms: "Brave, Fearless",
+                antonyms: "Scared",
+                sentences: [
+                    "The intrepid explorer climbed the mountain.",
+                    "She is an intrepid reporter in the war zone.",
+                    "Be intrepid and follow your dreams."
+                ],
+                image: "https://i.ytimg.com/vi/A4WKfhFa4xU/maxresdefault.jpg"
+            },
+            {
+                word: "Integrity",
+                pos: "Noun",
+                definition: "Being honest and having good morals.",
+                synonyms: "Honesty",
+                antonyms: "Dishonesty",
+                sentences: [
+                    "He is a man of high integrity.",
+                    "Integrity means doing the right thing.",
+                    "People trust her because of her integrity."
+                ],
+                image: "https://printler.com/media/photo/221387.jpg"
+            },
+            {
+                word: "Jubilation",
+                pos: "Noun",
+                definition: "A feeling of great happiness and celebration.",
+                synonyms: "Joy, Party",
+                antonyms: "Sadness",
+                sentences: [
+                    "There was jubilation when the team won.",
+                    "The room was full of jubilation.",
+                    "We felt jubilation on the wedding day."
+                ],
+                image: "https://i.ytimg.com/vi/EX98ij1PsYo/maxresdefault.jpg"
+            },
+            {
+                word: "Lobbyist",
+                pos: "Noun",
+                definition: "A person who tries to change laws for a group.",
+                synonyms: "Persuader",
+                antonyms: "n/a",
+                sentences: [
+                    "The lobbyist talked to the government.",
+                    "He works as a lobbyist for an oil company.",
+                    "Lobbyists try to influence the vote."
+                ],
+                image: "https://i.ytimg.com/vi/cDClFSQRQrw/hq720.jpg"
+            },
+            {
+                word: "Longevity",
+                pos: "Noun",
+                definition: "Living for a long time.",
+                synonyms: "Long life",
+                antonyms: "Short life",
+                sentences: [
+                    "Eating vegetables helps with longevity.",
+                    "The turtle is known for its longevity.",
+                    "We wish you health and longevity."
+                ],
+                image: "https://i.ytimg.com/vi/_tIJgYVzkW0/maxresdefault.jpg"
+            },
+            {
+                word: "Mundane",
+                pos: "Adj",
+                definition: "Boring and normal; not special.",
+                synonyms: "Ordinary, Dull",
+                antonyms: "Exciting",
+                sentences: [
+                    "Washing dishes is a mundane task.",
+                    "He lives a mundane life.",
+                    "I want to escape the mundane routine."
+                ],
+                image: "https://i.ytimg.com/vi/0uUzhXM0SsE/maxresdefault.jpg"
+            },
+            {
+                word: "Nonchalant",
+                pos: "Adj",
+                definition: "Acting relaxed and not worried.",
+                synonyms: "Cool, Relaxed",
+                antonyms: "Worried",
+                sentences: [
+                    "He was nonchalant about the test.",
+                    "She walked in a nonchalant way.",
+                    "Try to look nonchalant, even if you are scared."
+                ],
+                image: "https://i.ytimg.com/vi/ece_usZmcno/maxresdefault.jpg"
+            },
+            {
+                word: "Opulent",
+                pos: "Adj",
+                definition: "Very rich, fancy, and expensive.",
+                synonyms: "Luxurious",
+                antonyms: "Poor",
+                sentences: [
+                    "They live in an opulent house.",
+                    "The hotel room was opulent and gold.",
+                    "She wears opulent jewelry."
+                ],
+                image: "https://i.ytimg.com/vi/usjkN3vA7jY/maxresdefault.jpg"
+            },
+            {
+                word: "Orator",
+                pos: "Noun",
+                definition: "A person who is good at speaking to crowds.",
+                synonyms: "Speaker",
+                antonyms: "Listener",
+                sentences: [
+                    "Martin Luther King Jr. was a great orator.",
+                    "The orator made the people cheer.",
+                    "She wants to be a famous orator."
+                ],
+                image: "https://i.ytimg.com/vi/oxGmKz3efdE/maxresdefault.jpg"
+            }
+        ];
+
+        // DOM elements
+        const searchInput = document.getElementById('searchInput');
+        const posFilter = document.getElementById('posFilter');
+        const themeToggle = document.getElementById('themeToggle');
+        const cardsContainer = document.getElementById('cardsContainer');
+        const noResults = document.getElementById('noResults');
+        const visibleCount = document.getElementById('visibleCount');
+
+        // Generate cards
+        function generateCards() {
+            cardsContainer.innerHTML = '';
+            vocabulary.forEach((word, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.word = word.word.toLowerCase();
+                card.dataset.pos = word.pos;
+                card.dataset.definition = word.definition.toLowerCase();
+                card.dataset.sentences = word.sentences.join(' ').toLowerCase();
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="word-section">
+                            <div class="word">${index + 1}. ${word.word}</div>
+                            <span class="pos">${word.pos}</span>
+                        </div>
+                        <div class="icon-box">
+                            <img src="${word.image}" alt="${word.word}" onerror="this.src='https://via.placeholder.com/70'">
+                        </div>
+                    </div>
+                    <div class="definition">${word.definition}</div>
+                    <div class="meta">
+                        <div class="meta-item">
+                            <strong>Syn:</strong>
+                            <span>${word.synonyms}</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Ant:</strong>
+                            <span>${word.antonyms}</span>
+                        </div>
+                    </div>
+                    <ul class="sentences">
+                        ${word.sentences.map(sentence => `<li>${sentence}</li>`).join('')}
+                    </ul>
+                `;
+
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        // Filter cards
+        function filterCards() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedPos = posFilter.value;
+            const cards = document.querySelectorAll('.card');
+            let visibleCards = 0;
+
+            cards.forEach(card => {
+                const matchesSearch =
+                    card.dataset.word.includes(searchTerm) ||
+                    card.dataset.definition.includes(searchTerm) ||
+                    card.dataset.sentences.includes(searchTerm);
+
+                const matchesPos = selectedPos === 'all' || card.dataset.pos === selectedPos;
+
+                if (matchesSearch && matchesPos) {
+                    card.classList.remove('hidden');
+                    visibleCards++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            visibleCount.textContent = visibleCards;
+            noResults.classList.toggle('hidden', visibleCards > 0);
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? '' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+
+            if (newTheme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Initialize theme from localStorage
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').textContent = '☀️';
+                document.getElementById('themeText').textContent = 'Light';
+            }
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', filterCards);
+        posFilter.addEventListener('change', filterCards);
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // Card click effect
+        cardsContainer.addEventListener('click', (e) => {
+            const card = e.target.closest('.card');
+            if (card) {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            }
+        });
+
+        // Initialize
+        initTheme();
+        generateCards();
+    </script>
+</body>
+
+</html>
